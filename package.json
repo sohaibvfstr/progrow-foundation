@@ -7,6 +7,8 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
+    "start": "node server.mjs",
+    "serve": "node server.mjs",
     "package": "npm run build && node scripts/package-deploy.mjs"
   },
   "dependencies": {
