@@ -8,21 +8,21 @@ export default {
     extend: {
       colors: {
         forest: {
-          DEFAULT: '#20332d',
-          dark: '#172820',
-          light: '#3c5448',
+          DEFAULT: '#103e49',
+          dark: '#082f38',
+          light: '#226271',
           deep: '#102019',
         },
         emerald: {
-          brand: '#6b8057',
-          hover: '#536542',
-          light: '#bbcfa2',
+          brand: '#176879',
+          hover: '#105567',
+          light: '#b9dfde',
           subtle: '#e9ecdf',
         },
         gold: {
-          DEFAULT: '#ff865e',
+          DEFAULT: '#ff9655',
           light: '#ffa98b',
-          dark: '#bf411e',
+          dark: '#af460e',
           subtle: '#fceee6',
         },
         ivory: {

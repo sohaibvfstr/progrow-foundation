@@ -10,10 +10,10 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 .skip-to-content { position: fixed; top: 8px; left: 12px; z-index: 100; padding: 12px 20px; background: #20332d; color: white; border-radius: 6px; transform: translateY(-150%); }
 .skip-to-content:focus { transform: translateY(0); }
 main:focus { outline: none; }
-section[id] { scroll-margin-top: 105px; }
+
 /* Let light-on-dark sections inherit their intended heading color. */
 .bg-forest.text-white :is(h2,h3,h4), .bg-forest-dark.text-white :is(h2,h3,h4) { color: inherit; }
-html[data-motion="reduced"] .hero-title-accent svg { stroke-dashoffset: 0; }
+
 
 @layer base {
   body {

@@ -42,7 +42,7 @@ location /assets/ {
 
 ## Contact and content
 
-This is a static frontend; uploading it does not create an email delivery service or store form submissions in a database. Contact actions that open an email draft require the visitor to send the message in their email application. Before publishing, confirm that the foundation's existing addresses, contact details, programme descriptions, and any claims are correct. Photographs are included in `public/images/` and are packaged with the site. Google Fonts are loaded externally.
+This is a static frontend; uploading it does not create an email delivery service or store form submissions in a database. Contact actions that open an email draft require the visitor to send the message in their email application. Before publishing, confirm that the foundation's existing addresses, contact details, programme descriptions, and any claims are correct. Photographs are included in `public/images/` and are packaged with the site. The site serves its own fonts, with licenses included in `public/fonts/`.
 
 ## Hosting assumptions
 

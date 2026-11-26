@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 
 interface PageHeroProps {
@@ -13,7 +13,22 @@ interface PageHeroProps {
   darkTheme?: boolean;
 }
 
-export const PageHero: React.FC<PageHeroProps> = ({ eyebrow, title, highlightWord, subtitle, breadcrumb, primaryCta, secondaryCta, darkTheme = false }) => (
+const pageImages: Record<string, { src: string; alt: string }> = {
+  '/about': { src: '/images/together.jpg', alt: 'People working and learning together; contextual photograph' },
+  '/focus-areas': { src: '/images/learning.jpg', alt: 'A shared learning environment; contextual photograph' },
+  '/initiatives': { src: '/images/skills.jpg', alt: 'Learners developing skills together; contextual photograph' },
+  '/youth-empowerment': { src: '/images/together.jpg', alt: 'Young people collaborating; contextual photograph' },
+  '/csr-partnerships': { src: '/images/skills.jpg', alt: 'A collaborative training environment; contextual photograph' },
+  '/impact-stories': { src: '/images/learning.jpg', alt: 'A learning environment; contextual photograph, not a documented programme participant' },
+  '/get-involved': { src: '/images/together.jpg', alt: 'People sharing ideas; contextual photograph' },
+  '/media-resources': { src: '/images/skills.jpg', alt: 'A learning session; contextual photograph' },
+  '/contact': { src: '/images/together.jpg', alt: 'People in conversation; contextual photograph' }
+};
+
+export const PageHero: React.FC<PageHeroProps> = ({ eyebrow, title, highlightWord, subtitle, breadcrumb, primaryCta, secondaryCta, darkTheme = false }) => {
+  const { pathname } = useLocation();
+  const photo = pageImages[pathname] ?? pageImages['/about'];
+  return (
   <section className={`pg-page-hero${darkTheme ? ' pg-page-hero-dark' : ''}`}>
     <div className="pg-page-hero-inner">
       <nav className="pg-breadcrumb" aria-label="Breadcrumb"><Link to="/">Home</Link>{breadcrumb.map((item, index) => <React.Fragment key={index}><ChevronRight size={12} />{item.path ? <Link to={item.path}>{item.label}</Link> : <span aria-current="page">{item.label}</span>}</React.Fragment>)}</nav>
@@ -21,8 +36,9 @@ export const PageHero: React.FC<PageHeroProps> = ({ eyebrow, title, highlightWor
         <div className="pg-page-hero-copy"><div className="pg-page-eyebrow"><span />{eyebrow}</div><h1>{title}{highlightWord && <> <em>{highlightWord}</em></>}</h1><p>{subtitle}</p>
           {(primaryCta || secondaryCta) && <div className="pg-page-actions">{[primaryCta, secondaryCta].map((cta, index) => cta && (cta.to ? <Link key={index} to={cta.to} className={`pg-page-cta${index ? ' pg-page-cta-secondary' : ''}`}>{cta.label}</Link> : <button key={index} onClick={cta.onClick} className={`pg-page-cta${index ? ' pg-page-cta-secondary' : ''}`}>{cta.label}</button>))}</div>}
         </div>
-        <div className="pg-page-flower" aria-hidden="true"><svg viewBox="0 0 240 240"><g fill="currentColor">{Array.from({ length: 8 }, (_, i) => <ellipse key={i} cx="120" cy="72" rx="26" ry="65" transform={`rotate(${i * 45} 120 120)`} />)}</g><circle cx="120" cy="120" r="23" className="pg-page-flower-center" /></svg><span>GROWING POSSIBILITIES, TOGETHER.</span></div>
+        <figure className="pg-page-photo"><img src={photo.src} alt={photo.alt} /></figure>
       </div>
     </div>
   </section>
-);
+  );
+};

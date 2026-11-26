@@ -1,65 +1,16 @@
 export interface ResourceItem {
   id: string;
   title: string;
-  type: 'Whitepaper' | 'Policy Brief' | 'Annual Report' | 'Governance' | 'Case Study';
-  date: string;
-  pages: string;
-  format: string;
+  type: 'Foundation' | 'Partnerships' | 'Programmes';
   summary: string;
-  downloadUrl?: string;
   tags: string[];
+  content: string[];
 }
 
+// Public website explainers, not a library of downloadable or claimed publications.
 export const resources: ResourceItem[] = [
-  {
-    id: 'csr-playbook-2025',
-    title: 'The Next Decade of Impact: A Strategic Playbook for CSR in Skill Development & Education',
-    type: 'Whitepaper',
-    date: 'Q3 2024',
-    pages: '36 Pages',
-    format: 'PDF (2.4 MB)',
-    summary: 'An analytical research document detailing the alignment between industry demand curves, National Education Policy (NEP 2020), and Section 135 CSR allocations in peri-urban India.',
-    tags: ['CSR Strategy', 'NEP 2020', 'Vocational Skilling']
-  },
-  {
-    id: 'women-entrepreneurship-study',
-    title: 'Grassroots Catalysts: Micro-Enterprise Incubation for Rural & Semi-Urban Women',
-    type: 'Policy Brief',
-    date: 'Q2 2024',
-    pages: '24 Pages',
-    format: 'PDF (1.8 MB)',
-    summary: 'Empirical insights into digital payment adoption, credit linkage challenges, and supply-chain disintermediation among 1,200 women self-help collective members.',
-    tags: ['Women Empowerment', 'Financial Inclusion', 'SHG']
-  },
-  {
-    id: 'annual-governance-report',
-    title: 'Progrow Foundation Annual Strategic & Statutory Disclosure Framework',
-    type: 'Governance',
-    date: 'FY 2023-24',
-    pages: '48 Pages',
-    format: 'PDF (4.1 MB)',
-    summary: 'Audited financial disclosures, balance sheets, CSR-1 filing validations, beneficiary demographic breakdowns, and third-party monitoring methodologies.',
-    tags: ['Audited Accounts', '80G/12A', 'Transparency']
-  },
-  {
-    id: 'stem-learning-impact-evaluation',
-    title: 'Solar-Powered Smart Classrooms: Comparative Learning Retention in Low-Resource Schools',
-    type: 'Case Study',
-    date: 'Q1 2024',
-    pages: '18 Pages',
-    format: 'PDF (1.2 MB)',
-    summary: 'Quantitative study evaluating student retention and STEM test scores before and after the introduction of interactive experiential learning kits.',
-    tags: ['STEM Education', 'Digital Learning', 'Primary Schools']
-  },
-  {
-    id: 'progrow-media-kit',
-    title: 'Progrow Foundation Brand Identity, Media Assets & Official Factsheet',
-    type: 'Governance',
-    date: 'Updated Nov 2024',
-    pages: '14 Pages',
-    format: 'PDF (6.8 MB)',
-    summary: 'High-resolution logo marks, brand typography guidelines, leadership biographies, approved high-res imagery, and boilerplate organization profiles.',
-    tags: ['Media Kit', 'Brand Assets', 'Factsheet']
-  }
+  { id: 'foundation-at-a-glance', title: 'ProGrow Foundation at a glance', type: 'Foundation', summary: 'A women-led, not-for-profit trust connecting partners with communities through education, skills, livelihoods and health.', tags: ['Hyderabad', 'Women-led', 'Established 2026'], content: ['Established in 2026 in Hyderabad, Telangana, ProGrow Foundation connects corporates, government and institutions with communities that need opportunity and support.', 'The Foundation builds on ProGrow’s on-ground experience since 2018. Its vision is a society where every person, whatever their starting point, can learn, earn and grow with dignity.'] },
+  { id: 'four-pillars', title: 'Learn. Earn. Thrive. Uplift.', type: 'Programmes', summary: 'Explore the four pillars that guide the Foundation’s work with students, youth, women, families and communities.', tags: ['Education', 'Livelihoods', 'Health', 'Defence families'], content: ['Learn: make quality education and job-ready skill training accessible to underserved students, youth and women.', 'Earn: build sustainable livelihoods and help women start and grow their own businesses.', 'Thrive: support health and well-being through maternity kits, health camps and dental camps for mothers, children and rural and marginalised families.', 'Uplift: bring corporates, government and institutions together on projects for economically weaker sections, rural and marginalised communities, and defence families.'] },
+  { id: 'partnership-pathways', title: 'Ways to build impact together', type: 'Partnerships', summary: 'Support a cohort, livelihood programme, health drive or community project, or co-create a programme around your priorities.', tags: ['CSR', 'Partnerships', 'Mentorship', 'Volunteering'], content: ['Partners can sponsor a skilling and placement cohort, fund women’s entrepreneurship and livelihoods, adopt a health drive, or support defence families and rural communities.', 'Custom programmes can be shaped around a company’s focus areas. Employees can contribute as mentors and volunteers.', 'The Foundation’s approach includes clear budgets, regular progress updates and impact reporting, with project arrangements discussed with each partner.'] },
+  { id: 'leadership-experience', title: 'Experience behind the Foundation', type: 'Foundation', summary: 'Trustees Sailaja Yellapu and Pranavi Kantamneni bring over 30 years of combined experience in education, skilling and placements.', tags: ['Trustees', 'Education', 'Skilling', 'Placements'], content: ['Sailaja Yellapu brings teaching and academic leadership experience, including serving as Principal of Air Force School, alongside skill development, professional training and business management. She founded ProGrow in 2018.', 'Pranavi Kantamneni brings over eight years across training delivery, corporate relations and placement operations, including at VIT-Vellore. She holds a B.Tech in Electronics and Communication Engineering and an MBA in HR.', 'Their experience includes state skilling programmes, placement operations and women’s entrepreneurship projects.'] },
 ];
-

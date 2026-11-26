@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-route
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { CsrModal } from './components/CsrModal';
+import type { ImpactModel } from './components/ImpactEstimator';
 import { QuickSearch } from './components/QuickSearch';
 import { MotionControl, usePageMotion } from './components/MotionLayer';
 
@@ -18,23 +19,35 @@ import { GetInvolved } from './pages/GetInvolved';
 import { MediaResources } from './pages/MediaResources';
 import { ContactUs } from './pages/ContactUs';
 
-// ScrollToTop component
-const ScrollToTop: React.FC = () => {
+const pageTitles: Record<string, string> = {
+  '/': 'Education, livelihoods and community health',
+  '/about': 'Our story and trustees',
+  '/focus-areas': 'Learn, Earn, Thrive and Uplift',
+  '/initiatives': 'Partnership opportunities',
+  '/youth-empowerment': 'Education and career readiness',
+  '/csr-partnerships': 'CSR partnerships',
+  '/impact-stories': 'Programme experience',
+  '/get-involved': 'Get involved',
+  '/media-resources': 'Partnership resources',
+  '/contact': 'Contact the Foundation',
+};
+
+function RouteExperience() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    if (!hash) {
-      window.scrollTo(0, 0);
+    document.title = (pageTitles[pathname] ?? 'Home') + ' | ProGrow Foundation';
+    const target = hash && document.getElementById(hash.slice(1));
+    if (target) {
+      const reduced = document.documentElement.dataset.motion === 'reduced';
+      target.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' });
     } else {
-      const element = document.getElementById(hash.replace('#', ''));
-      if (element) {
-        element.scrollIntoView({ behavior: document.documentElement.dataset.motion === 'reduced' ? 'instant' : 'smooth' });
-      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
   }, [pathname, hash]);
 
   return null;
-};
+}
 
 const PageExperience: React.FC = () => {
   const { pathname } = useLocation();
@@ -53,15 +66,23 @@ export const App: React.FC = () => {
   const [csrModalOpen, setCsrModalOpen] = useState(false);
   const [csrInitialFocus, setCsrInitialFocus] = useState<string | undefined>(undefined);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [csrInitialModel, setCsrInitialModel] = useState<ImpactModel | undefined>();
 
   const handleOpenCsrModal = (initialFocus?: string) => {
     setCsrInitialFocus(initialFocus);
+    setCsrInitialModel(undefined);
+    setCsrModalOpen(true);
+  };
+
+  const handleModelInquiry = (model: ImpactModel) => {
+    setCsrInitialFocus(model.pillar);
+    setCsrInitialModel(model);
     setCsrModalOpen(true);
   };
 
   return (
     <Router>
-      <ScrollToTop />
+      <RouteExperience />
       <PageExperience />
       <a href="#main-content" className="skip-to-content">Skip to content</a>
       <div className="min-h-screen flex flex-col bg-ivory text-charcoal font-body antialiased">
@@ -80,7 +101,7 @@ export const App: React.FC = () => {
             <Route path="/focus-areas" element={<FocusAreas onOpenCsrModal={() => handleOpenCsrModal()} />} />
             <Route path="/initiatives" element={<Initiatives onOpenCsrModal={(name) => handleOpenCsrModal(name)} />} />
             <Route path="/youth-empowerment" element={<YouthEmpowerment onOpenCsrModal={() => handleOpenCsrModal()} />} />
-            <Route path="/csr-partnerships" element={<CsrPartnerships onOpenCsrModal={() => handleOpenCsrModal()} />} />
+            <Route path="/csr-partnerships" element={<CsrPartnerships onOpenCsrModal={() => handleOpenCsrModal()} onSelectModel={handleModelInquiry} />} />
             <Route path="/impact-stories" element={<ImpactStories onOpenCsrModal={() => handleOpenCsrModal()} />} />
             <Route path="/get-involved" element={<GetInvolved onOpenCsrModal={() => handleOpenCsrModal()} />} />
             <Route path="/media-resources" element={<MediaResources onOpenCsrModal={() => handleOpenCsrModal()} />} />
@@ -99,6 +120,7 @@ export const App: React.FC = () => {
           isOpen={csrModalOpen} 
           onClose={() => setCsrModalOpen(false)} 
           initialFocusArea={csrInitialFocus}
+          initialModel={csrInitialModel}
         />
 
         {/* Global Quick Search (Cmd+K) */}

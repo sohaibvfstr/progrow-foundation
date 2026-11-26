@@ -6,47 +6,12 @@ export interface FAQItem {
 }
 
 export const faqs: FAQItem[] = [
-  {
-    id: 'csr-1',
-    category: 'CSR & Compliance',
-    question: 'Is Progrow Foundation eligible to receive corporate CSR funds under Section 135?',
-    answer: 'Yes. Progrow Foundation holds active registration under Ministry of Corporate Affairs Form CSR-1, has valid 12A and 80G tax-exempt certifications, and operates in full compliance with the Companies Act 2013 (Schedule VII activities) and MCA CSR Amendment Rules 2021.'
-  },
-  {
-    id: 'csr-2',
-    category: 'CSR & Compliance',
-    question: 'How do you structure milestone-based CSR reporting and audits?',
-    answer: 'We provide structured quarterly governance reports including beneficiary attendance rosters, geo-tagged photographic verifications, third-party impact assessments, and certified fund utilization certificates (UCs) audited by an independent Chartered Accountancy firm.'
-  },
-  {
-    id: 'csr-3',
-    category: 'CSR & Compliance',
-    question: 'Can corporate partners co-create bespoke programmes tailored to their geographic focus?',
-    answer: 'Absolutely. We actively encourage co-creation. Corporate partners can choose targeted geographies (near factory units, corporate headquarters, or aspirational districts), customize programmatic focus (e.g. women in STEM, digital literacy, vocational skilling), and define custom KPI milestones.'
-  },
-  {
-    id: 'prog-1',
-    category: 'Programmes & Impact',
-    question: 'How does Progrow Foundation ensure sustainability after a project cycle ends?',
-    answer: 'Our community anchor model trains localized youth and community leaders as permanent Hub Facilitators and mobilizes self-governing village/neighborhood committees. This ensures ongoing local ownership, maintenance, and continuity long after the initial CSR funding cycle completes.'
-  },
-  {
-    id: 'prog-2',
-    category: 'Programmes & Impact',
-    question: 'Are the featured initiatives on the website existing or proposed concepts?',
-    answer: 'Our initiatives (such as TechSaksham, Pragati, and Udyam) represent structured, ready-to-deploy programme concept frameworks designed with complete pedagogical syllabi, cost models, and impact indicators, awaiting corporate CSR co-creation and pilot sponsorship.'
-  },
-  {
-    id: 'vol-1',
-    category: 'Volunteering & Mentorship',
-    question: 'How can corporate employees participate in employee engagement and volunteering?',
-    answer: 'We offer structured employee volunteering playbooks, including weekend mock interview panels, one-on-one virtual mentorship for first-generation college students, guest webinars on corporate culture, and on-site STEM lab setup hackathons.'
-  },
-  {
-    id: 'gen-1',
-    category: 'General',
-    question: 'Can individual donors contribute and receive tax exemption benefits?',
-    answer: 'Yes, individual contributions are eligible for 50% tax deduction under Section 80G of the Indian Income Tax Act. Instant 80G digital receipts with unique transaction reference numbers are issued upon donation receipt.'
-  }
+  { id: 'csr-1', category: 'CSR & Compliance', question: 'How can our organisation partner with ProGrow Foundation?', answer: 'You can support a skilling and placement cohort, a women’s entrepreneurship programme, a health drive, or a project for defence families and rural communities. We also welcome conversations about a custom programme aligned with your company’s priorities.' },
+  { id: 'csr-2', category: 'CSR & Compliance', question: 'What does the partnership approach include?', answer: 'The Foundation’s approach centres on clear budgets, regular progress updates and impact reports. The project scope, outcomes and reporting arrangements are discussed with each partner.' },
+  { id: 'csr-3', category: 'CSR & Compliance', question: 'Who can provide registration and partnership documentation?', answer: 'Contact connect@progrowfoundation.com to request the applicable registration and partnership documents and discuss your organisation’s requirements.' },
+  { id: 'prog-1', category: 'Programmes & Impact', question: 'What are the Foundation’s four pillars?', answer: 'Learn supports education and skills. Earn focuses on livelihoods and women’s enterprise. Thrive brings attention to health and well-being. Uplift brings partners together for communities and defence families.' },
+  { id: 'prog-2', category: 'Programmes & Impact', question: 'What experience does the team bring?', answer: 'The trustees bring over 30 years of combined experience in education, skilling and placements. Their work includes TASK and APSSDC skilling projects, minority-community skilling programmes, placement operations and a women’s entrepreneurship project.' },
+  { id: 'vol-1', category: 'Volunteering & Mentorship', question: 'Can employees and individuals get involved?', answer: 'Yes. Mentoring and volunteering are among the Foundation’s partnership pathways. Tell us about your skills, interests and availability so we can discuss how you might contribute.' },
+  { id: 'gen-1', category: 'General', question: 'Where is ProGrow Foundation based?', answer: 'ProGrow Foundation is a women-led, not-for-profit trust established in 2026 in Hyderabad, Telangana.' },
+  { id: 'gen-2', category: 'General', question: 'How does the Foundation connect to ProGrow’s earlier work?', answer: 'The Foundation builds on the on-ground experience of ProGrow, founded by Sailaja Yellapu in 2018 to bridge the gap between academic learning and industry needs. The Foundation itself was established in 2026.' },
 ];
-

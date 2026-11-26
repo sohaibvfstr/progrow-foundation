@@ -36,9 +36,15 @@ export const QuickSearch: React.FC<QuickSearchProps> = ({ isOpen, onClose, onOpe
 
   const term = query.trim().toLowerCase();
   const groups = [
+    { label: 'Foundation', icon: Users, items: [
+      { id: 'about', title: 'Our story', description: 'Women-led trust established in 2026 in Hyderabad, Telangana', path: '/about' },
+      { id: 'trustees', title: 'Our trustees', description: 'Sailaja Yellapu and Pranavi Kantamneni', path: '/about#leadership' },
+      { id: 'csr', title: 'CSR partnerships', description: 'Sponsor a cohort, camp or livelihood programme', path: '/csr-partnerships' },
+      { id: 'contact', title: 'Contact ProGrow', description: 'General, trustee and CEO enquiries', path: '/contact' }
+    ] },
     { label: 'Initiatives', icon: Award, items: initiatives.map(item => ({ id: item.id, title: item.name, description: item.summary, path: `/initiatives#${item.id}` })) },
     { label: 'Focus areas', icon: Compass, items: focusAreas.map(item => ({ id: item.id, title: item.title, description: item.tagline, path: `/focus-areas#${item.id}` })) },
-    { label: 'Stories', icon: Users, items: impactStories.map(item => ({ id: item.id, title: `${item.name} — ${item.headline}`, description: `${item.location} · ${item.programmeTag}`, path: `/impact-stories#${item.id}` })) },
+    { label: 'Programme experience', icon: Users, items: impactStories.map(item => ({ id: item.id, title: `${item.name} — ${item.headline}`, description: `${item.location} · ${item.programmeTag}`, path: `/impact-stories#${item.id}` })) },
     { label: 'Resources', icon: FileText, items: resources.map(item => ({ id: item.id, title: item.title, description: `${item.type} · ${item.tags.join(' ')}`, path: `/media-resources#${item.id}` })) }
   ].map(group => ({ ...group, items: group.items.filter(item => `${item.title} ${item.description}`.toLowerCase().includes(term)) }));
   const count = groups.reduce((total, group) => total + group.items.length, 0);
@@ -53,7 +59,7 @@ export const QuickSearch: React.FC<QuickSearchProps> = ({ isOpen, onClose, onOpe
       <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="site-search-title" tabIndex={-1}
         className="bg-white rounded-3xl max-w-2xl w-full shadow-elevated border border-sage overflow-hidden"
         onClick={event => event.stopPropagation()}>
-        <h2 id="site-search-title" className="sr-only">Search Progrow Foundation</h2>
+        <h2 id="site-search-title" className="sr-only">Search ProGrow Foundation</h2>
         <div className="p-4 sm:p-5 border-b border-sage flex items-center gap-3">
           <Search className="w-5 h-5 text-forest shrink-0" aria-hidden="true" />
           <input type="search" data-initial-focus aria-label="Search initiatives, focus areas, stories and resources"
@@ -80,7 +86,7 @@ export const QuickSearch: React.FC<QuickSearchProps> = ({ isOpen, onClose, onOpe
               </button>)}
             </div>
           </section>)}
-          {count === 0 && <p className="text-center py-8 text-charcoal-muted text-sm">No results for “{query}”. Try “skills”, “education” or “fellowship”.</p>}
+          {count === 0 && <p className="text-center py-8 text-charcoal-muted text-sm">No results for “{query}”. Try “skills”, “education” or “health”.</p>}
         </div>
         <div className="p-3 bg-ivory border-t border-sage text-center text-[11px] text-charcoal-muted">Use Tab to browse · Enter to open · Esc to close</div>
       </div>
