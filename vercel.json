@@ -6,8 +6,12 @@
       "destination": "/api/inquiry"
     },
     {
-      "source": "/admin/:path*",
-      "destination": "/hosting-admin.html"
+      "source": "/admin",
+      "destination": "/api/admin"
+    },
+    {
+      "source": "/admin/",
+      "destination": "/api/admin"
     },
     {
       "source": "/((?!api/|admin(?:/|$)).*)",

@@ -30,3 +30,4 @@ output/
 tmp/
 *.zip
 /serverbyte-admin-access.txt
+.env*.local
