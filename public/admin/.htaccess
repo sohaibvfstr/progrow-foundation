@@ -1,0 +1,4 @@
+DirectoryIndex index.php
+<FilesMatch "^(?:config|auth)\.php$">
+    Require all denied
+</FilesMatch>

@@ -29,3 +29,4 @@ dist-ssr
 output/
 tmp/
 *.zip
+/serverbyte-admin-access.txt

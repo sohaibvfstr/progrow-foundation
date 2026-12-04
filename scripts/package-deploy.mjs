@@ -6,11 +6,15 @@ import { spawnSync } from 'node:child_process';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const buildDirectory = path.join(projectRoot, 'dist');
-const output = path.join(projectRoot, 'serverbyte-upload.zip');
+const archiveName = 'hostkicker-upload.zip';
+const output = path.join(projectRoot, archiveName);
 
 await access(path.join(buildDirectory, 'index.html'), constants.R_OK);
 await access(path.join(buildDirectory, '.htaccess'), constants.R_OK);
 await access(path.join(buildDirectory, 'api', 'inquiry.php'), constants.R_OK);
+for (const asset of ['admin/index.php', 'admin/auth.php', 'admin/config.php', 'admin/dashboard.css', 'admin/.htaccess', 'api/inbox-directory.php']) {
+  await access(path.join(buildDirectory, asset), constants.R_OK);
+}
 const files = await readdir(buildDirectory);
 if (!files.includes('assets')) {
   throw new Error('The production assets are missing. Run npm run build first.');
@@ -18,7 +22,7 @@ if (!files.includes('assets')) {
 
 // Stage outside the build directory so an existing ZIP is never packaged inside itself.
 const stagingDirectory = await mkdtemp(path.join(projectRoot, '.progrow-deploy-'));
-const stagedArchive = path.join(stagingDirectory, 'serverbyte-upload.zip');
+const stagedArchive = path.join(stagingDirectory, archiveName);
 try {
   const result = spawnSync('zip', [
     '-q', '-r', stagedArchive, '.',
@@ -31,7 +35,7 @@ try {
     throw new Error(`Creating the upload archive failed (zip exit ${result.status}).`);
   }
   await rename(stagedArchive, output);
-  console.log('Ready: serverbyte-upload.zip');
+  console.log('Ready: ' + archiveName);
   console.log('Extract its contents directly into the domain document root (usually public_html).');
 } finally {
   await rm(stagingDirectory, { recursive: true, force: true });

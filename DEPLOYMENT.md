@@ -1,64 +1,44 @@
-# Deploy ProGrow Foundation to ServerByte
+# Deploy ProGrow Foundation on HostKicker
 
-The upload contains the built website, images, fonts, Apache routing rules and a PHP enquiry endpoint. Choose a PHP-enabled hosting plan and enable HTTPS on the domain. The production site requires PHP 8 or newer, with filesystem access to a private directory. Node.js is only needed on the computer used to build the frontend.
+The full application fits a domain or subdomain on HostKicker’s cPanel shared hosting. HostKicker lists LiteSpeed and SSL certificates with its shared plans. The site requires PHP 8.2 or later, native PHP sessions and a private folder writable by PHP. Node.js is used on the build computer. [HostKicker shared hosting](https://hostkicker.com/shared-hosting/)
 
-## Build the upload
+## Upload with cPanel
 
-From the project folder, run the following commands.
+1. Open **Domains**, find the Foundation’s domain and note its **Document Root**. The main domain commonly uses `public_html`. An addon domain can use a different folder. Use the exact location shown in cPanel. [cPanel Domains](https://docs.cpanel.net/cpanel/domains/domains/)
+2. Check the domain’s selected PHP version. Choose PHP 8.2 or later with the account’s PHP selector, such as **MultiPHP Manager**. Confirm the domain has a valid SSL certificate, then enable **Force HTTPS Redirect**. HostKicker support can confirm the available versions and settings for this account. [cPanel MultiPHP Manager](https://docs.cpanel.net/cpanel/software/multiphp-manager-for-cpanel/) · [cPanel Domains](https://docs.cpanel.net/cpanel/domains/domains/)
+3. Back up the existing site and its hidden files privately. If migrating an existing inbox, follow **Private enquiry storage** below before switching over. In **File Manager**, turn on **Settings → Show Hidden Files (dotfiles)**. Upload `hostkicker-upload.zip` into a temporary private folder under the cPanel home directory and extract it there. [cPanel File Manager](https://docs.cpanel.net/cpanel/files/file-manager/)
+4. If the domain already has a root `.htaccess`, merge the packaged routing and cache rules into it. Preserve cPanel-generated PHP handler blocks verbatim and retain the domain’s existing settings. If this is an empty document root, use the packaged `.htaccess` as supplied. Copy the extracted site contents and merged configuration directly into the domain’s document root. Confirm `index.html`, `assets/`, `api/inquiry.php`, `admin/index.php` and `admin/.htaccess` are in place. The build serves from the root URL of the domain.
+5. Open the HTTPS site, then open and refresh `/about`. A direct GET to `/api/inquiry.php` should return HTTP 405 with a JSON message. Submit an enquiry from the website, note its reference and locate that reference in `/admin/`. Check the destination mailbox separately to confirm mail delivery on this account.
+
+## Private enquiry storage
+
+The enquiry endpoint saves each submission before returning a reference. The admin portal reads the same records. For both `/home/ACCOUNT/public_html` and a domain nested under it, the default inbox is `/home/ACCOUNT/progrow-inquiries`. Replace `ACCOUNT` with the cPanel username. Keep records outside **every** public document root on the account.
+
+If PHP cannot create the folder, create it under the account’s home directory with owner-only permissions and allow the domain’s PHP process to read and write it. To use a different private location, set `PROGROW_INQUIRY_DIR` to its absolute path for both the enquiry endpoint and admin portal. Ask HostKicker to set it if the hosting panel does not offer PHP environment settings.
+
+**Migrating existing records:** Pause submissions during the move, take a private backup, then transfer the existing records directly from the old inbox to the new private folder before activating the new path. This also applies to an older installation that placed its inbox beside a nested domain root. Keep records and backups out of `public_html`, other domain roots and website upload archives. Verify a historical reference in the portal after switching.
+
+Partnership and general enquiries notify `connect@progrowfoundation.com`. Trustee enquiries notify `trustee@progrowfoundation.com`. PHP uses the host’s mail service, with the visitor’s validated address as Reply-To. Verify that the account can send from `connect@progrowfoundation.com`. Saved enquiries remain in the admin inbox if an email notification fails. An unsuccessful save leaves the form available for retry with the same submission reference.
+
+## Admin access
+
+Open `https://your-domain.example/admin/` with the Foundation’s real domain. The existing owner-only file `serverbyte-admin-access.txt` in the local project root contains the login for the same Foundation admin account on HostKicker. Keep it on the build computer and share credentials privately. The upload includes the username and password hash in `admin/config.php`. The plaintext credential file stays outside Git and the upload package.
+
+To replace the password, run `node scripts/setup-admin.mjs --rotate` on the build computer with PHP CLI installed, then run `npm run package`. The script updates the local credential file. Upload the rebuilt `dist/admin/config.php` to the domain’s `admin/config.php` to activate the new login and invalidate existing sessions.
+
+## Build and preview locally
+
+From the project folder:
 
 ```sh
 npm ci
 npm run package
 ```
 
-This type-checks the site, builds it into `dist/` and creates `serverbyte-upload.zip`. If your computer lacks the `zip` command, run `npm run build` and compress the contents of `dist/`, including the hidden `.htaccess` file.
+This type-checks the frontend, builds `dist/` and creates `hostkicker-upload.zip`. If the local `zip` utility is unavailable, run `npm run build` and archive the contents of `dist/` with the root and admin `.htaccess` files included.
 
-## Upload to the domain
+With PHP CLI 8.2 or newer installed, run `npm run preview:hosting` after the build. Open `http://127.0.0.1:3000` for the site and `http://127.0.0.1:3000/admin/` for the inbox. The local preview uses private temporary storage and suppresses outgoing mail. Override the preview port with `PORT` or its inbox path with `PROGROW_INQUIRY_DIR`. For hot reload, run `npm run dev:inquiries` and `npm run dev` in separate terminals.
 
-1. In ServerByte File Manager or SFTP, locate the domain’s document root. DirectAdmin often uses `domains/your-domain/public_html`.
-2. Back up the existing website. Extract the ZIP directly into the document root. The root should contain `index.html`, `.htaccess`, `assets/` and `api/inquiry.php`.
-3. Select PHP 8 or newer and enable HTTPS in the hosting panel. Remove the uploaded ZIP after extraction.
-4. Visit a page directly, such as `/about`, and refresh it. Open `/api/inquiry.php` directly. A working PHP handler returns HTTP 405 and a JSON message directing you to the enquiry form.
-5. Submit a test enquiry, note the reference number, and verify both the private record and the notification in the intended mailbox.
+## Optional Vercel frontend
 
-The build targets the root of a domain or subdomain. A URL subfolder requires changes to the Vite base, router basename, form endpoint and root-relative asset URLs.
-
-## Receiving enquiries
-
-The server writes each completed form to a private JSON record before showing a receipt. When the document root is `domains/your-domain/public_html`, the default inbox is its sibling `domains/your-domain/progrow-inquiries`. The site creates that folder with owner-only permissions when PHP has access to the parent directory. If the hosting account restricts access, create a private directory outside every web-accessible root, give the domain's PHP process write access, and set the server environment variable `PROGROW_INQUIRY_DIR` to its absolute path. Set it through the hosting configuration or ask hosting support. Keep the private directory outside public website backups or ZIPs intended for sharing.
-
-Partnership enquiries and brief submissions notify `connect@progrowfoundation.com`. Contact submissions addressed to the trustees notify `trustee@progrowfoundation.com`. The endpoint uses the host’s PHP mail transport, with the visitor’s validated email as Reply-To. Confirm the hosting account can send from `connect@progrowfoundation.com` and that both mailboxes receive the domain’s messages. If mail is unavailable, the enquiry remains available in the private inbox. Open the JSON record in the hosting file manager to review the reference, UTC timestamp, contact details and message. Delete records when the Foundation no longer needs them.
-
-The endpoint returns an error and preserves the visitor’s form entries if it cannot save their enquiry. Retrying the same submission reuses its reference.
-
-## Server routing
-
-The included `.htaccess` supports Apache and compatible LiteSpeed configurations with rewrite overrides. If direct page visits return 404, confirm the hidden file was uploaded and rewrite rules are enabled.
-
-On Nginx, enable PHP-FPM for the enquiry endpoint and use SPA routing for page links. Adapt the socket below to the account’s actual PHP-FPM pool.
-
-```nginx
-location = /api/inquiry.php {
-    include fastcgi_params;
-    fastcgi_param SCRIPT_FILENAME $document_root/api/inquiry.php;
-    fastcgi_pass unix:/run/php/php-fpm.sock;
-}
-location /api/ { return 404; }
-location /assets/ { try_files $uri =404; }
-location / { try_files $uri $uri/ /index.html; }
-```
-
-The sample assumes the domain’s HTTPS server block and document root are already configured.
-
-## Local testing
-
-With PHP CLI installed, preview the entire built website and its enquiry endpoint together.
-
-```sh
-npm run build
-npm run preview:hosting
-```
-
-Open `http://127.0.0.1:3000`. To use a different port, set the `PORT` environment variable. Local submissions write to a private folder under the system temporary directory and skip outgoing mail. To inspect the test records in a specific location, set `PROGROW_INQUIRY_DIR` to an absolute path outside the document root before starting the preview.
-
-For frontend development with hot reload, start `npm run dev:inquiries` and `npm run dev` in separate terminals. Vite proxies submissions to the local PHP service on port 5174. The same proxy works with `npm run preview`.
+The Vercel build uses a relay for submissions. To connect it to the HostKicker inbox, set `PROGROW_INQUIRY_ENDPOINT` in Vercel to the full HTTPS address ending in `/api/inquiry.php`, then rebuild and deploy. The relay returns the HostKicker submission reference, and the Vercel `/admin/` page links to the PHP portal. Until an endpoint is configured, visitors see a retry message.

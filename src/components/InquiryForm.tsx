@@ -40,19 +40,14 @@ export function InquiryForm({ kind, children, buttonLabel = 'Submit Inquiry' }: 
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), 25000);
     const payload = JSON.stringify({ kind, ...fields, requestId: attempt.current.id });
-    const postTo = (endpoint: string) =>
-      fetch(endpoint, {
+    try {
+      const response = await fetch('/api/inquiry.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: payload,
         signal: controller.signal,
       });
 
-    try {
-      let response = await postTo('/api/inquiry.php');
-      if (response.status === 404 || response.status === 405 || !response.headers.get('content-type')?.includes('application/json')) {
-        response = await postTo('/api/inquiry');
-      }
       const result = response.headers.get('content-type')?.includes('application/json') ? await response.json() : null;
       if (!response.ok || result?.ok !== true || typeof result.reference !== 'string') {
         setError(result?.error || 'We could not confirm your submission. Your details are still here. Please try again.');

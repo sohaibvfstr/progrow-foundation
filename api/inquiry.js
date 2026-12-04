@@ -1,90 +1,63 @@
-import crypto from 'node:crypto';
-
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-const REQUIRED_BY_KIND = {
-  contact: ['name', 'email', 'desk', 'subject', 'message'],
-  partnership: ['name', 'email', 'organisation', 'pillar'],
-  brief: ['email', 'pillar'],
-};
-
-const LIMITS = {
-  name: 120,
-  email: 254,
-  phone: 40,
-  organisation: 180,
-  desk: 20,
-  subject: 180,
-  pillar: 200,
-  budget: 120,
-  location: 180,
-  message: 6000,
-};
+// The PHP endpoint owns the durable inbox and issues all receipt numbers.
+function configuredEndpoint() {
+  try {
+    const url = new URL(process.env.PROGROW_INQUIRY_ENDPOINT || '');
+    if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash || !url.pathname.endsWith('/api/inquiry.php')) return null;
+    return url;
+  } catch {
+    return null;
+  }
+}
 
 export default async function handler(req, res) {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Content-Type-Options', 'nosniff');
+  const fail = (status, error) => res.status(status).json({ ok: false, error });
 
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
-    return res.status(405).json({ ok: false, error: 'Use the enquiry form to submit your details.' });
+    return fail(405, 'Use the enquiry form to submit your details.');
   }
-
-  let input = req.body;
-  if (typeof input === 'string') {
+  const endpoint = configuredEndpoint();
+  if (!endpoint || req.headers['x-progrow-relay'] || endpoint.host === req.headers.host) {
+    return fail(503, 'The enquiry inbox is unavailable on this deployment. Please contact the Foundation through its Get in Touch page.');
+  }
+  if (req.headers.origin) {
     try {
-      input = JSON.parse(input);
+      if (new URL(req.headers.origin).host !== req.headers.host) return fail(403, 'Please submit your details from the Foundation website.');
     } catch {
-      return res.status(400).json({ ok: false, error: 'Your form could not be read. Refresh the page and try again.' });
+      return fail(403, 'Please submit your details from the Foundation website.');
     }
   }
-
-  if (!input || typeof input !== 'object' || typeof input.requestId !== 'string' || !/^[a-f0-9]{32}$/.test(input.requestId)) {
-    return res.status(400).json({ ok: false, error: 'Your form could not be read. Refresh the page and try again.' });
+  if (String(req.headers['content-type'] || '').split(';')[0].trim().toLowerCase() !== 'application/json') {
+    return fail(415, 'Please submit your details using the website form.');
   }
+  const payload = typeof req.body === 'string' ? req.body : JSON.stringify(req.body);
+  if (!payload) return fail(400, 'Your form could not be read. Refresh the page and try again.');
+  if (Buffer.byteLength(payload) > 65536) return fail(413, 'Please shorten your message and try again.');
 
-  if (input.website) {
-    return res.status(422).json({ ok: false, error: 'Please check your form details and try again.' });
-  }
-
-  const kind = input.kind;
-  if (typeof kind !== 'string' || !Object.prototype.hasOwnProperty.call(REQUIRED_BY_KIND, kind)) {
-    return res.status(422).json({ ok: false, error: 'Choose a valid enquiry form.' });
-  }
-
-  const fields = {};
-  for (const [key, limit] of Object.entries(LIMITS)) {
-    const rawValue = input[key] ?? '';
-    if (typeof rawValue !== 'string') {
-      return res.status(422).json({ ok: false, error: `Check the ${key} field and try again.` });
+  try {
+    const upstream = await fetch(endpoint, {
+      method: 'POST',
+      redirect: 'error',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-ProGrow-Relay': '1' },
+      body: payload,
+      signal: AbortSignal.timeout(18000),
+    });
+    const result = await upstream.json();
+    if ([200, 201].includes(upstream.status) && result?.ok === true && /^PG-[A-F0-9]{12}$/.test(result.reference)) {
+      return res.status(upstream.status).json({ ok: true, reference: result.reference });
     }
-    const value = rawValue.replace(/\r\n|\r/g, '\n').trim();
-    if (/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/.test(value) || (key !== 'message' && /[\n\t]/.test(value))) {
-      return res.status(422).json({ ok: false, error: `Check the ${key} field and try again.` });
+    if (upstream.status >= 400 && upstream.status < 500 && typeof result?.error === 'string') {
+      if (upstream.status === 429) {
+        const retryAfter = upstream.headers.get('retry-after');
+        if (/^\d+$/.test(retryAfter || '')) res.setHeader('Retry-After', retryAfter);
+      }
+      return fail(upstream.status, result.error);
     }
-    if ([...value].length > limit) {
-      return res.status(422).json({ ok: false, error: `Please shorten the ${key} field.` });
-    }
-    if (value !== '') {
-      fields[key] = value;
-    }
+  } catch {
+    // Preserve the visitor’s fields and request ID so an uncertain delivery can be safely retried.
   }
-
-  for (const requiredKey of REQUIRED_BY_KIND[kind]) {
-    if (!fields[requiredKey]) {
-      return res.status(422).json({ ok: false, error: `Please complete the ${requiredKey} field.` });
-    }
-  }
-
-  if (!EMAIL_REGEX.test(fields.email)) {
-    return res.status(422).json({ ok: false, error: 'Enter a valid email address.' });
-  }
-
-  const datePart = new Date().toISOString().slice(0, 10).replace(/-/g, '');
-  const hashPart = crypto.createHash('sha256').update(input.requestId).digest('hex').slice(0, 6).toUpperCase();
-  const reference = `PGF-${datePart}-${hashPart}`;
-
-  console.info('ProGrow enquiry received', { reference, kind, email: fields.email });
-  return res.status(200).json({ ok: true, reference });
+  return fail(503, 'We could not confirm your submission. Please try again with the same details.');
 }

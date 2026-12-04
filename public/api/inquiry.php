@@ -107,24 +107,8 @@ if (!isset($desks[$desk])) {
     fail(422, 'Choose a contact team from the list.');
 }
 
-// Keep the inbox out of the website. The domain owner can read it through the hosting panel.
-umask(0077);
-$docroot = realpath($_SERVER['DOCUMENT_ROOT'] ?? '');
-if ($docroot === false || $docroot === DIRECTORY_SEPARATOR) {
-    throw new RuntimeException('A valid document root is required.');
-}
-$location = getenv('PROGROW_INQUIRY_DIR') ?: dirname($docroot) . '/progrow-inquiries';
-$parent = realpath(dirname($location));
-if ($parent === false) {
-    throw new RuntimeException('Private storage parent is missing.');
-}
-$resolved = realpath($location) ?: $parent . DIRECTORY_SEPARATOR . basename($location);
-if ($resolved === $docroot || strpos($resolved . '/', $docroot . '/') === 0) {
-    throw new RuntimeException('Private storage must be outside the document root.');
-}
-if (!is_dir($resolved) && !mkdir($resolved, 0700) && !is_dir($resolved)) {
-    throw new RuntimeException('Private storage is unavailable.');
-}
+require_once __DIR__ . '/inbox-directory.php';
+$resolved = inquiryDirectory();
 
 $id = $input['requestId'];
 $reference = 'PG-' . strtoupper(substr($id, 0, 12));
