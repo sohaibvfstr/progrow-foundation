@@ -1,7 +1,7 @@
 import { ChapterHero } from "../components/ChapterHero";
 import { useState, type KeyboardEvent } from "react";
 import { Link } from "react-router-dom";
-import { Plus, Minus, Sprout, BookOpen, Users, Handshake } from "lucide-react";
+import { Plus, Minus, Sprout } from "lucide-react";
 import { teamMembers } from "../data/teamData";
 import { GrowthGarden } from "../components/GrowthGarden";
 import { ImpactEstimator } from "../components/ImpactEstimator";
@@ -118,32 +118,6 @@ export function Home({ onOpenCsrModal }: { onOpenCsrModal: () => void }) {
   return (
     <div className="growth-home">
       <ChapterHero onPartner={onOpenCsrModal} />
-      <nav
-        className="entry-paths growth-container"
-        aria-label="Explore by interest"
-      >
-        <Link to="/initiatives">
-          <BookOpen aria-hidden="true" />
-          <span>
-            <small>For communities</small>
-            <strong>Explore programmes</strong>
-          </span>
-        </Link>
-        <Link to="/get-involved">
-          <Users aria-hidden="true" />
-          <span>
-            <small>For volunteers</small>
-            <strong>Share your skills</strong>
-          </span>
-        </Link>
-        <Link to="/csr-partnerships">
-          <Handshake aria-hidden="true" />
-          <span>
-            <small>For organisations</small>
-            <strong>Build a partnership</strong>
-          </span>
-        </Link>
-      </nav>
       <section
         className="work-section"
         id="our-work"
@@ -152,7 +126,7 @@ export function Home({ onOpenCsrModal }: { onOpenCsrModal: () => void }) {
         <div className="growth-container">
           <div className="section-topline reveal">
             <div>
-              <p className="growth-eyebrow">OUR WORK</p>
+              <p className="growth-eyebrow">OUR FOCUS AREAS</p>
               <h2 id="work-title">
                 Four ways to <span className="serif-word">grow.</span>
               </h2>
@@ -223,7 +197,7 @@ export function Home({ onOpenCsrModal }: { onOpenCsrModal: () => void }) {
 
       <section className="trustee-spotlight growth-container reveal" aria-labelledby="trustee-title">
         <div className="trustee-intro">
-          <p className="growth-eyebrow">OUR TRUSTEES · HYDERABAD</p>
+          <p className="growth-eyebrow">OUR TRUSTEES</p>
           <h2 id="trustee-title">The people behind <em>ProGrow.</em></h2>
           <blockquote>“We started ProGrow Foundation because we have seen how education and the right opportunity can change a family’s future.”</blockquote>
           <Link to="/about#leadership" className="growth-underlined-link">Meet our trustees <Plus size={17} /></Link>
@@ -252,11 +226,11 @@ export function Home({ onOpenCsrModal }: { onOpenCsrModal: () => void }) {
             with <span className="serif-word">one of us.</span>
           </h2>
           <p>
-            Plant a flower in the garden, then explore how you can support
-            learners as a volunteer or mentor.
+            Choose a cause and plant a flower. Explore the programmes that
+            bring that cause to life.
           </p>
-          <Link to="/get-involved" className="growth-underlined-link">
-            Find your way to make a difference <Plus size={17} />
+          <Link to="/initiatives" className="growth-underlined-link">
+            Explore our initiatives <Plus size={17} />
           </Link>
         </div>
         <GrowthGarden />
@@ -327,7 +301,7 @@ export function Home({ onOpenCsrModal }: { onOpenCsrModal: () => void }) {
             </div>
             <div>
               <p>
-                Choose a pillar and describe your project to prepare a brief for the ProGrow team.
+                Choose a pillar and tell the ProGrow team about your project.
               </p>
               <button
                 className="growth-underlined-link"

@@ -11,10 +11,8 @@ interface NavbarProps {
 const workLinks = [
   { to: '/focus-areas', title: 'Our focus areas', detail: 'Education, skills, livelihoods and health.' },
   { to: '/initiatives', title: 'Our initiatives', detail: 'Ideas that move communities forward.' },
-  { to: '/youth-empowerment', title: 'Youth empowerment', detail: 'Room for the next generation to grow.' },
   { to: '/csr-partnerships', title: 'CSR partnerships', detail: 'Make meaningful change, together.' },
   { to: '/media-resources', title: 'Resources & insights', detail: 'Explore the thinking behind our work.' },
-  { to: '/contact', title: 'Get in touch', detail: 'Every good thing starts with a conversation.' },
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({ onOpenCsrModal, onOpenSearch }) => {
@@ -56,14 +54,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCsrModal, onOpenSearch }) 
           <Link to="/about" aria-current={active('/about')}>Our story</Link>
           <div className="pg-work-nav">
             <button ref={workButtonRef} aria-expanded={workOpen} aria-controls="pg-work-menu" className={workLinks.some(item => item.to === location.pathname) ? 'is-active' : ''} onClick={() => setWorkOpen(!workOpen)}>
-              Our work <ChevronDown size={13} className={workOpen ? 'is-turned' : ''} />
+              Explore <ChevronDown size={13} className={workOpen ? 'is-turned' : ''} />
             </button>
             {workOpen && <div id="pg-work-menu" className="pg-work-menu">
               {workLinks.map(item => <Link to={item.to} key={item.to} aria-current={active(item.to)}><span><strong>{item.title}</strong><small>{item.detail}</small></span></Link>)}
             </div>}
           </div>
-          <Link to="/impact-stories" aria-current={active('/impact-stories')}>Programme experience</Link>
-          <Link to="/get-involved" aria-current={active('/get-involved')}>Get involved</Link>
+          <Link to="/impact-stories" aria-current={active('/impact-stories')}>Our Work</Link>
+          <Link to="/contact" aria-current={active('/contact')}>Get in Touch</Link>
         </nav>
         <div className="pg-nav-actions">
           <button onClick={openSearch} className="pg-search-button" aria-label="Search the site" title="Search the site"><Search size={19} /></button>
@@ -72,7 +70,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCsrModal, onOpenSearch }) 
         </div>
       </div>
       {menuOpen && <nav id="pg-mobile-nav" className="pg-mobile-nav" aria-label="Mobile navigation">
-        {[{ to: '/', title: 'Home' }, { to: '/about', title: 'Our story' }, ...workLinks.slice(0, 4), { to: '/impact-stories', title: 'Programme experience' }, { to: '/get-involved', title: 'Get involved' }, ...workLinks.slice(4)].map(item => <Link key={item.to} to={item.to} aria-current={active(item.to)}><span>{item.title}</span></Link>)}
+        {[{ to: '/', title: 'Home' }, { to: '/about', title: 'Our story' }, { to: '/impact-stories', title: 'Our Work' }, { to: '/contact', title: 'Get in Touch' }, ...workLinks].map(item => <Link key={item.to} to={item.to} aria-current={active(item.to)}><span>{item.title}</span></Link>)}
         <button className="pg-nav-cta" onClick={() => { setMenuOpen(false); onOpenCsrModal(); }}>Let’s grow together </button>
       </nav>}
     </header>

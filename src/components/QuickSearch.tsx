@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Search, X, Award, Users, Compass, FileText } from 'lucide-react';
 import { initiatives } from '../data/initiativesData';
 import { focusAreas } from '../data/focusAreasData';
-import { impactStories } from '../data/impactStoriesData';
+import { cattleFeedProject } from '../data/impactStoriesData';
 import { resources } from '../data/resourcesData';
 import { useDialogAccessibility } from './dialogUtils';
 
@@ -40,18 +40,18 @@ export const QuickSearch: React.FC<QuickSearchProps> = ({ isOpen, onClose, onOpe
       { id: 'about', title: 'Our story', description: 'Women-led trust established in 2026 in Hyderabad, Telangana', path: '/about' },
       { id: 'trustees', title: 'Our trustees', description: 'Sailaja Yellapu and Pranavi Kantamneni', path: '/about#leadership' },
       { id: 'csr', title: 'CSR partnerships', description: 'Sponsor a cohort, camp or livelihood programme', path: '/csr-partnerships' },
-      { id: 'contact', title: 'Contact ProGrow', description: 'General, trustee and CEO enquiries', path: '/contact' }
+      { id: 'contact', title: 'Get in Touch', description: 'Contact ProGrow for general, partnership and trustee enquiries', path: '/contact' }
     ] },
     { label: 'Initiatives', icon: Award, items: initiatives.map(item => ({ id: item.id, title: item.name, description: item.summary, path: `/initiatives#${item.id}` })) },
     { label: 'Focus areas', icon: Compass, items: focusAreas.map(item => ({ id: item.id, title: item.title, description: item.tagline, path: `/focus-areas#${item.id}` })) },
-    { label: 'Programme experience', icon: Users, items: impactStories.map(item => ({ id: item.id, title: `${item.name} — ${item.headline}`, description: `${item.location} · ${item.programmeTag}`, path: `/impact-stories#${item.id}` })) },
+    { label: 'Our Work', icon: Users, items: [{ id: cattleFeedProject.id, title: cattleFeedProject.title, description: `Our Work · ${cattleFeedProject.partner} · Women’s entrepreneurship in cattle feed`, path: `/impact-stories#${cattleFeedProject.id}` }] },
     { label: 'Resources', icon: FileText, items: resources.map(item => ({ id: item.id, title: item.title, description: `${item.type} · ${item.tags.join(' ')}`, path: `/media-resources#${item.id}` })) }
   ].map(group => ({ ...group, items: group.items.filter(item => `${item.title} ${item.description}`.toLowerCase().includes(term)) }));
   const count = groups.reduce((total, group) => total + group.items.length, 0);
   const select = (path: string) => { onClose(); navigate(path); };
   const popular = [
     ['Our story', '/about'], ['Our initiatives', '/initiatives'], ['CSR partnerships', '/csr-partnerships'],
-    ['Get involved', '/get-involved'], ['Youth empowerment', '/youth-empowerment'], ['Contact us', '/contact']
+    ['Our Work', '/impact-stories'], ['Focus areas', '/focus-areas'], ['Get in Touch', '/contact']
   ];
 
   return (

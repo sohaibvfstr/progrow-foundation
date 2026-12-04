@@ -178,6 +178,21 @@
 .chapter-index button[aria-pressed="true"]:before {
   transform: scaleX(1);
 }
+html[data-motion="full"] .chapter-index button[aria-pressed="true"]:before {
+  animation: chapter-autoplay 8s linear infinite;
+}
+.chapter-stage:has(:focus-visible) .chapter-index button[aria-pressed="true"]:before {
+  animation-play-state: paused;
+}
+@media (hover: hover) {
+  .chapter-stage:has(.chapter-actions:hover, .chapter-footer:hover) .chapter-index button[aria-pressed="true"]:before {
+    animation-play-state: paused;
+  }
+}
+@keyframes chapter-autoplay {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
 .chapter-index button[aria-pressed="true"] {
   color: white;
 }

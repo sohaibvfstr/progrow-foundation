@@ -17,10 +17,7 @@ const pageImages: Record<string, { src: string; alt: string }> = {
   '/about': { src: '/images/together.jpg', alt: 'People working and learning together; contextual photograph' },
   '/focus-areas': { src: '/images/learning.jpg', alt: 'A shared learning environment; contextual photograph' },
   '/initiatives': { src: '/images/skills.jpg', alt: 'Learners developing skills together; contextual photograph' },
-  '/youth-empowerment': { src: '/images/together.jpg', alt: 'Young people collaborating; contextual photograph' },
   '/csr-partnerships': { src: '/images/skills.jpg', alt: 'A collaborative training environment; contextual photograph' },
-  '/impact-stories': { src: '/images/learning.jpg', alt: 'A learning environment; contextual photograph, not a documented programme participant' },
-  '/get-involved': { src: '/images/together.jpg', alt: 'People sharing ideas; contextual photograph' },
   '/media-resources': { src: '/images/skills.jpg', alt: 'A learning session; contextual photograph' },
   '/contact': { src: '/images/together.jpg', alt: 'People in conversation; contextual photograph' }
 };

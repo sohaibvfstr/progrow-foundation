@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { CsrModal } from './components/CsrModal';
-import type { ImpactModel } from './components/ImpactEstimator';
 import { QuickSearch } from './components/QuickSearch';
 import { MotionControl, usePageMotion } from './components/MotionLayer';
 
@@ -12,10 +11,8 @@ import { Home } from './pages/Home';
 import { AboutUs } from './pages/AboutUs';
 import { FocusAreas } from './pages/FocusAreas';
 import { Initiatives } from './pages/Initiatives';
-import { YouthEmpowerment } from './pages/YouthEmpowerment';
 import { CsrPartnerships } from './pages/CsrPartnerships';
 import { ImpactStories } from './pages/ImpactStories';
-import { GetInvolved } from './pages/GetInvolved';
 import { MediaResources } from './pages/MediaResources';
 import { ContactUs } from './pages/ContactUs';
 
@@ -24,12 +21,10 @@ const pageTitles: Record<string, string> = {
   '/about': 'Our story and trustees',
   '/focus-areas': 'Learn, Earn, Thrive and Uplift',
   '/initiatives': 'Partnership opportunities',
-  '/youth-empowerment': 'Education and career readiness',
   '/csr-partnerships': 'CSR partnerships',
-  '/impact-stories': 'Programme experience',
-  '/get-involved': 'Get involved',
+  '/impact-stories': 'Our Work',
   '/media-resources': 'Partnership resources',
-  '/contact': 'Contact the Foundation',
+  '/contact': 'Get in Touch',
 };
 
 function RouteExperience() {
@@ -66,17 +61,9 @@ export const App: React.FC = () => {
   const [csrModalOpen, setCsrModalOpen] = useState(false);
   const [csrInitialFocus, setCsrInitialFocus] = useState<string | undefined>(undefined);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [csrInitialModel, setCsrInitialModel] = useState<ImpactModel | undefined>();
 
   const handleOpenCsrModal = (initialFocus?: string) => {
     setCsrInitialFocus(initialFocus);
-    setCsrInitialModel(undefined);
-    setCsrModalOpen(true);
-  };
-
-  const handleModelInquiry = (model: ImpactModel) => {
-    setCsrInitialFocus(model.pillar);
-    setCsrInitialModel(model);
     setCsrModalOpen(true);
   };
 
@@ -100,10 +87,10 @@ export const App: React.FC = () => {
             <Route path="/about" element={<AboutUs onOpenCsrModal={() => handleOpenCsrModal()} />} />
             <Route path="/focus-areas" element={<FocusAreas onOpenCsrModal={() => handleOpenCsrModal()} />} />
             <Route path="/initiatives" element={<Initiatives onOpenCsrModal={(name) => handleOpenCsrModal(name)} />} />
-            <Route path="/youth-empowerment" element={<YouthEmpowerment onOpenCsrModal={() => handleOpenCsrModal()} />} />
-            <Route path="/csr-partnerships" element={<CsrPartnerships onOpenCsrModal={() => handleOpenCsrModal()} onSelectModel={handleModelInquiry} />} />
+            <Route path="/youth-empowerment" element={<Navigate replace to="/focus-areas#learn" />} />
+            <Route path="/csr-partnerships" element={<CsrPartnerships onOpenCsrModal={() => handleOpenCsrModal()} />} />
             <Route path="/impact-stories" element={<ImpactStories onOpenCsrModal={() => handleOpenCsrModal()} />} />
-            <Route path="/get-involved" element={<GetInvolved onOpenCsrModal={() => handleOpenCsrModal()} />} />
+            <Route path="/get-involved" element={<Navigate replace to="/contact" />} />
             <Route path="/media-resources" element={<MediaResources onOpenCsrModal={() => handleOpenCsrModal()} />} />
             <Route path="/contact" element={<ContactUs onOpenCsrModal={() => handleOpenCsrModal()} />} />
             
@@ -120,7 +107,6 @@ export const App: React.FC = () => {
           isOpen={csrModalOpen} 
           onClose={() => setCsrModalOpen(false)} 
           initialFocusArea={csrInitialFocus}
-          initialModel={csrInitialModel}
         />
 
         {/* Global Quick Search (Cmd+K) */}

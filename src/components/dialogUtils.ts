@@ -51,15 +51,3 @@ export function useDialogAccessibility(isOpen: boolean, onClose: () => void, dia
 export function inquiryEmail(recipient: string, subject: string, body: string) {
   return `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
-
-export function downloadInquiry(filename: string, recipient: string, subject: string, body: string) {
-  const blob = new Blob([`To: ${recipient}\nSubject: ${subject}\n\n${body}`], { type: 'text/plain;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = filename;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-}

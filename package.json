@@ -9,6 +9,8 @@
     "preview": "vite preview",
     "start": "node server.mjs",
     "serve": "node server.mjs",
+    "preview:hosting": "node server.mjs",
+    "dev:inquiries": "php -S 127.0.0.1:5174 -t public scripts/preview.php",
     "package": "npm run build && node scripts/package-deploy.mjs"
   },
   "dependencies": {

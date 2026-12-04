@@ -1,57 +1,64 @@
-# Deploy Progrow to ServerByte
+# Deploy ProGrow Foundation to ServerByte
 
-The production site is ordinary HTML, CSS, JavaScript, and image files. React runs in the visitor's browser. The hosting account does not need Node.js, a database, a paid animation service, or a running application process.
+The upload contains the built website, images, fonts, Apache routing rules and a PHP enquiry endpoint. Choose a PHP-enabled hosting plan and enable HTTPS on the domain. The production site requires PHP 8 or newer, with filesystem access to a private directory. Node.js is only needed on the computer used to build the frontend.
 
-## Build the upload package
+## Build the upload
 
-On your computer, from this project folder:
+From the project folder, run the following commands.
 
 ```sh
 npm ci
 npm run package
 ```
 
-This type-checks the application, creates a production build in `dist/`, and creates `serverbyte-upload.zip`. The archive contains only the website files, including the hidden `.htaccess` file. The packaging script uses the `zip` command available on macOS and most Linux systems. If that command is unavailable, run `npm run build` and compress the **contents** of `dist/` manually, including `.htaccess`.
+This type-checks the site, builds it into `dist/` and creates `serverbyte-upload.zip`. If your computer lacks the `zip` command, run `npm run build` and compress the contents of `dist/`, including the hidden `.htaccess` file.
 
-## Upload
+## Upload to the domain
 
-1. Open the hosting account's File Manager, or connect using its SFTP/FTP details.
-2. Open the document root for the intended domain. It is often `public_html`; DirectAdmin commonly uses `domains/your-domain/public_html`. Use the folder shown for your specific domain.
-3. Back up any existing website before replacing its files.
-4. Upload `serverbyte-upload.zip` and extract it **inside the document root**. `index.html`, `.htaccess`, and `assets/` must sit directly inside that folder, not inside another `dist/` folder.
-5. Remove the uploaded ZIP after extraction, enable HTTPS through the hosting panel, and open the domain.
-6. Visit `/about` directly and refresh it. Also check the mobile menu, search, interactive controls, and contact flow.
+1. In ServerByte File Manager or SFTP, locate the domain’s document root. DirectAdmin often uses `domains/your-domain/public_html`.
+2. Back up the existing website. Extract the ZIP directly into the document root. The root should contain `index.html`, `.htaccess`, `assets/` and `api/inquiry.php`.
+3. Select PHP 8 or newer and enable HTTPS in the hosting panel. Remove the uploaded ZIP after extraction.
+4. Visit a page directly, such as `/about`, and refresh it. Open `/api/inquiry.php` directly. A working PHP handler returns HTTP 405 and a JSON message directing you to the enquiry form.
+5. Submit a test enquiry, note the reference number, and verify both the private record and the notification in the intended mailbox.
 
-The default build is for a domain root such as `https://your-domain.example/`, or a dedicated subdomain. Do not upload it into a URL subfolder without updating Vite's `base`, React Router's `basename`, and any root-relative public asset paths together.
+The build targets the root of a domain or subdomain. A URL subfolder requires changes to the Vite base, router basename, form endpoint and root-relative asset URLs.
 
-## Routing on different servers
+## Receiving enquiries
 
-The included `.htaccess` supports Apache and compatible LiteSpeed configurations with rewrite overrides enabled. It serves the application for page routes while preserving actual files and asset 404s. If direct page URLs return 404, ensure the hidden `.htaccess` was uploaded and ask hosting support to enable the rewrite configuration.
+The server writes each completed form to a private JSON record before showing a receipt. When the document root is `domains/your-domain/public_html`, the default inbox is its sibling `domains/your-domain/progrow-inquiries`. The site creates that folder with owner-only permissions when PHP has access to the parent directory. If the hosting account restricts access, create a private directory outside every web-accessible root, give the domain's PHP process write access, and set the server environment variable `PROGROW_INQUIRY_DIR` to its absolute path. Set it through the hosting configuration or ask hosting support. Keep the private directory outside public website backups or ZIPs intended for sharing.
 
-For an Nginx-only VPS, `.htaccess` is ignored. Add this to the appropriate server block with its document root pointed at the uploaded files:
+Partnership enquiries and brief submissions notify `connect@progrowfoundation.com`. Contact submissions addressed to the trustees notify `trustee@progrowfoundation.com`. The endpoint uses the host’s PHP mail transport, with the visitor’s validated email as Reply-To. Confirm the hosting account can send from `connect@progrowfoundation.com` and that both mailboxes receive the domain’s messages. If mail is unavailable, the enquiry remains available in the private inbox. Open the JSON record in the hosting file manager to review the reference, UTC timestamp, contact details and message. Delete records when the Foundation no longer needs them.
+
+The endpoint returns an error and preserves the visitor’s form entries if it cannot save their enquiry. Retrying the same submission reuses its reference.
+
+## Server routing
+
+The included `.htaccess` supports Apache and compatible LiteSpeed configurations with rewrite overrides. If direct page visits return 404, confirm the hidden file was uploaded and rewrite rules are enabled.
+
+On Nginx, enable PHP-FPM for the enquiry endpoint and use SPA routing for page links. Adapt the socket below to the account’s actual PHP-FPM pool.
 
 ```nginx
-location / {
-    try_files $uri $uri/ /index.html;
+location = /api/inquiry.php {
+    include fastcgi_params;
+    fastcgi_param SCRIPT_FILENAME $document_root/api/inquiry.php;
+    fastcgi_pass unix:/run/php/php-fpm.sock;
 }
-
-location /assets/ {
-    try_files $uri =404;
-}
+location /api/ { return 404; }
+location /assets/ { try_files $uri =404; }
+location / { try_files $uri $uri/ /index.html; }
 ```
 
-## Contact and content
+The sample assumes the domain’s HTTPS server block and document root are already configured.
 
-This is a static frontend; uploading it does not create an email delivery service or store form submissions in a database. Contact actions that open an email draft require the visitor to send the message in their email application. Before publishing, confirm that the foundation's existing addresses, contact details, programme descriptions, and any claims are correct. Photographs are included in `public/images/` and are packaged with the site. The site serves its own fonts, with licenses included in `public/fonts/`.
+## Local testing
 
-## Hosting assumptions
-
-The exact ServerByte account and web-server configuration were not provided, so no live deployment has been performed. [ServerByte's web-hosting page](https://serverbyte.net/web-hosting) advertises DirectAdmin, FTP access, and file management; this package also works with other conventional static-file hosting panels. The Apache rules follow the [official mod_rewrite documentation](https://httpd.apache.org/docs/current/mod/mod_rewrite.html.en).
-
-## Local preview
+With PHP CLI installed, preview the entire built website and its enquiry endpoint together.
 
 ```sh
-npm run dev
+npm run build
+npm run preview:hosting
 ```
 
-To preview the production build, run `npm run build` and then `npm run preview`. Open the local URL printed in the terminal. A local preview validates the frontend, but cannot verify the production account's Apache/Nginx configuration.
+Open `http://127.0.0.1:3000`. To use a different port, set the `PORT` environment variable. Local submissions write to a private folder under the system temporary directory and skip outgoing mail. To inspect the test records in a specific location, set `PROGROW_INQUIRY_DIR` to an absolute path outside the document root before starting the preview.
+
+For frontend development with hot reload, start `npm run dev:inquiries` and `npm run dev` in separate terminals. Vite proxies submissions to the local PHP service on port 5174. The same proxy works with `npm run preview`.

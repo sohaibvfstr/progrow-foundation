@@ -13,8 +13,8 @@ const chapters = [
     "title": "Big futures",
     "accent": "start small.",
     "text": "From Hyderabad, our women-led trust brings partners together to widen access to education, livelihoods, and health care for families who need a first step up.",
-    "action": "Explore our work",
-    "path": "/#our-work"
+    "action": "Explore Uplift",
+    "path": "/focus-areas#uplift"
   },
   {
     "topic": "Learn",
@@ -56,9 +56,11 @@ const chapters = [
 
 export function ChapterHero({ onPartner }: { onPartner: () => void }) {
   const [selected, setSelected] = useState(0);
+  const [announceSelection, setAnnounceSelection] = useState(false);
   const active = chapters[selected];
   const touchOrigin = useRef<{ x: number; y: number } | null>(null);
-  function step(direction: number) {
+  function step(direction: number, announce = true) {
+    setAnnounceSelection(announce);
     setSelected(
       (current) => (current + direction + chapters.length) % chapters.length,
     );
@@ -121,7 +123,7 @@ export function ChapterHero({ onPartner }: { onPartner: () => void }) {
       </div>
       <div className="chapter-shade" />
       <div className="chapter-frame">
-        <div className="chapter-content" aria-live="polite" aria-atomic="true">
+        <div className="chapter-content" aria-live={announceSelection ? "polite" : "off"} aria-atomic="true">
           <div className="chapter-copy" key={active.topic}>
             <p className="chapter-topic">
               <span /> {active.label}
@@ -155,7 +157,15 @@ export function ChapterHero({ onPartner }: { onPartner: () => void }) {
               <button
                 key={chapter.topic}
                 aria-pressed={i === selected}
-                onClick={() => setSelected(i)}
+                onClick={() => {
+                  setAnnounceSelection(true);
+                  setSelected(i);
+                }}
+                onAnimationIteration={(event) => {
+                  if (event.animationName === "chapter-autoplay" && i === selected && !document.hidden) {
+                    step(1, false);
+                  }
+                }}
               >
                 <img src={chapter.image} width="56" height="40" alt="" />
                 <span>{chapter.topic}</span>

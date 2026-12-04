@@ -10,6 +10,7 @@ const output = path.join(projectRoot, 'serverbyte-upload.zip');
 
 await access(path.join(buildDirectory, 'index.html'), constants.R_OK);
 await access(path.join(buildDirectory, '.htaccess'), constants.R_OK);
+await access(path.join(buildDirectory, 'api', 'inquiry.php'), constants.R_OK);
 const files = await readdir(buildDirectory);
 if (!files.includes('assets')) {
   throw new Error('The production assets are missing. Run npm run build first.');

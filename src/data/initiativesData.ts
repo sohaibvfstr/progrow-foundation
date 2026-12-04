@@ -32,7 +32,7 @@ export const initiatives: Initiative[] = [
   },
   {
     id: 'women-enterprise-livelihoods',
-    name: 'Back women’s enterprise and livelihoods',
+    name: 'Women’s enterprise and livelihoods',
     category: 'Earn',
     tagline: 'Create room for an independent future.',
     summary: 'Fund an entrepreneurship and livelihood programme that helps women start and grow businesses and supports rural households.',
@@ -78,7 +78,7 @@ export const initiatives: Initiative[] = [
     targetBeneficiaries: 'Communities identified together with the partner',
     image: '/images/together.jpg',
     imageAlt: 'People planning a project together',
-    highlights: ['Share your company’s focus areas', 'Choose a full programme, cohort or camp', 'Discuss employee mentoring and volunteering'],
+    highlights: ['Share your company’s focus areas', 'Choose a full programme, cohort or camp'],
     pillarId: null,
     legacyIds: ['community-learning-initiatives', 'green-skills-and-livelihoods'],
   },

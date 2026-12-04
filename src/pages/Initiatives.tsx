@@ -27,7 +27,7 @@ export function Initiatives({ onOpenCsrModal }: InitiativesProps) {
 
   return <div>
     <PageHero eyebrow="WAYS TO PARTNER" title="Your purpose." highlightWord="A shared possibility."
-      subtitle="Support a skilling cohort, back women’s enterprise, adopt a health drive, or shape a community project together. Start with the cause that matters to you."
+      subtitle="Support a skilling cohort or women’s enterprise, adopt a health drive, or shape a community project together. Start with the cause that matters to you."
       breadcrumb={[{ label: 'Partnership opportunities' }]} primaryCta={{ label: 'Talk about a partnership', onClick: () => onOpenCsrModal() }}
       secondaryCta={{ label: 'Explore our four pillars', to: '/focus-areas' }} />
     <section className="bg-ivory py-12 sm:py-20" aria-label="Partnership opportunities">
@@ -53,6 +53,6 @@ export function Initiatives({ onOpenCsrModal }: InitiativesProps) {
         {filtered.length === 0 && <div className="py-16 px-6 text-center border border-sage rounded-xl bg-white"><h2 className="text-2xl text-forest font-medium">No matching opportunities</h2><p className="text-sm text-charcoal-muted mt-3">Try another search or explore all our ways to partner.</p><button type="button" onClick={clearFilters} className="min-h-[48px] mt-5 px-6 rounded-full bg-forest text-white text-sm font-semibold">Clear filters</button></div>}
       </div>
     </section>
-    <section className="bg-sage/40 border-y border-sage py-14 sm:py-20"><div className="max-w-4xl mx-auto px-6 sm:px-8 text-center"><h2 className="text-3xl sm:text-4xl text-forest tracking-tight font-medium">Have a different starting point?</h2><p className="text-base leading-relaxed text-charcoal-muted max-w-2xl mx-auto mt-5">Tell us about your company’s focus areas. We can discuss a custom CSR programme and how your employees can participate as mentors or volunteers.</p><button type="button" onClick={() => onOpenCsrModal('Custom CSR programme')} className="inline-flex items-center gap-4 min-h-[48px] bg-forest text-white rounded-full px-6 py-3 mt-7 text-sm font-semibold">Start a conversation <ArrowUpRight size={17} aria-hidden="true" /></button></div></section>
+    <section className="bg-sage/40 border-y border-sage py-14 sm:py-20"><div className="max-w-4xl mx-auto px-6 sm:px-8 text-center"><h2 className="text-3xl sm:text-4xl text-forest tracking-tight font-medium">Have a different vision for your impact?</h2><p className="text-base leading-relaxed text-charcoal-muted max-w-2xl mx-auto mt-5">Tell us about your focus areas, and we’ll design a custom CSR programme to bring it to life.</p><button type="button" onClick={() => onOpenCsrModal('Custom CSR programme')} className="inline-flex items-center gap-4 min-h-[48px] bg-forest text-white rounded-full px-6 py-3 mt-7 text-sm font-semibold">Start a conversation <ArrowUpRight size={17} aria-hidden="true" /></button></div></section>
   </div>;
 }

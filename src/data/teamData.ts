@@ -29,7 +29,7 @@ export const teamMembers: TeamMember[] = [
     experience: [
       'Founded ProGrow in 2018 to bridge the gap between academic learning and industry needs.',
       'Six years as Telangana State Master Franchisee of UC Kindies International Kindergarten, helping entrepreneurs launch their own preschools.',
-      'Led TASK and APSSDC skilling projects and a 2019 skilling programme for SC, ST, Christian and Muslim minority communities.',
+      'Directed skill-development projects and training programs in partnership with TASK and APSSDC to empower SC, ST, and Christian and Muslim minority communities throughout 2019.',
       'Led a cattle-feed women’s entrepreneurship project in 2026.'
     ],
     recognition: ['CII IWN Woman Award, 2019–20', 'Stri Shakti Award, 2026']

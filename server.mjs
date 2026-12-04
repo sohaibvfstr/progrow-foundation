@@ -1,54 +1,21 @@
-import http from 'node:http';
-import fs from 'node:fs';
-import path from 'node:path';
+import { spawn } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DIST_DIR = path.join(__dirname, 'dist');
-const PORT = 3000;
+const project = fileURLToPath(new URL('.', import.meta.url));
+if (!existsSync(new URL('./dist/api/inquiry.php', import.meta.url))) {
+  console.error('Build the website with npm run build before starting the preview.');
+  process.exit(1);
+}
 
-const mimeTypes = {
-  '.html': 'text/html; charset=utf-8',
-  '.js': 'text/javascript; charset=utf-8',
-  '.css': 'text/css; charset=utf-8',
-  '.json': 'application/json',
-  '.png': 'image/png',
-  '.jpg': 'image/jpeg',
-  '.jpeg': 'image/jpeg',
-  '.svg': 'image/svg+xml',
-  '.ico': 'image/x-icon',
-  '.woff2': 'font/woff2',
-  '.woff': 'font/woff',
-  '.ttf': 'font/ttf',
-};
-
-const server = http.createServer((req, res) => {
-  let urlPath = req.url.split('?')[0];
-  let filePath = path.join(DIST_DIR, urlPath === '/' ? 'index.html' : urlPath);
-
-  fs.stat(filePath, (err, stats) => {
-    if (err || !stats.isFile()) {
-      // SPA Fallback: serve index.html for React Router
-      filePath = path.join(DIST_DIR, 'index.html');
-    }
-    const ext = path.extname(filePath).toLowerCase();
-    const contentType = mimeTypes[ext] || 'application/octet-stream';
-
-    fs.readFile(filePath, (readErr, content) => {
-      if (readErr) {
-        res.writeHead(500);
-        res.end('Server Error');
-        return;
-      }
-      res.writeHead(200, { 
-        'Content-Type': contentType,
-        'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=31536000'
-      });
-      res.end(content);
-    });
-  });
+const port = process.env.PORT || '3000';
+const child = spawn('php', ['-S', `127.0.0.1:${port}`, '-t', 'dist', 'scripts/preview.php'], {
+  cwd: project,
+  stdio: 'inherit',
 });
-
-server.listen(PORT, '0.0.0.0', () => {
-  console.log(`Progrow Foundation local server running at http://localhost:${PORT}/`);
+child.on('error', error => {
+  console.error('The hosting preview requires the PHP CLI.', error.message);
+  process.exitCode = 1;
 });
+child.on('exit', code => { process.exitCode = code ?? 0; });
+for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => child.kill(signal));
